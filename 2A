@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CozyCrave | Rustic Food Delivery</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Open+Sans&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      background: #f7efe8;
+      font-family: 'Open Sans', sans-serif;
+      color: #4b3b2b;
+      padding: 30px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      background: #fff8f0;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(75,59,43,0.2);
+      padding: 30px 40px;
+    }
+
+    header {
+      font-family: 'Amatic SC', cursive;
+      font-size: 48px;
+      text-align: center;
+      color: #a65f32;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+    }
+
+    .columns {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .menu, .cart {
+      flex: 1 1 400px;
+    }
+
+    h2 {
+      font-family: 'Amatic SC', cursive;
+      font-size: 32px;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #a65f32;
+      padding-bottom: 8px;
+      color: #a65f32;
+    }
+
+    .dish {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px dashed #d7c2aa;
+      align-items: center;
+    }
+
+    .dish-name {
+      font-weight: 700;
+      font-size: 20px;
+      color: #6d4c41;
+    }
+
+    .dish-price {
+      font-weight: 600;
+      color: #a65f32;
+      margin-right: 15px;
+    }
+
+    button.add-btn {
+      background: #a65f32;
+      border: none;
+      color: #fff8f0;
+      padding: 8px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button.add-btn:hover {
+      background: #c0723d;
+    }
+
+    .cart-list {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      border: 1px solid #d7c2aa;
+      border-radius: 12px;
+      background: #fdf6f0;
+      padding: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 5px;
+      border-bottom: 1px dotted #d7c2aa;
+      font-size: 18px;
+      color: #5a3e24;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: #c0723d;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .total {
+      font-size: 22px;
+      font-weight: 700;
+      color: #a65f32;
+      margin-bottom: 25px;
+      text-align: right;
+    }
+
+    button.order-btn {
+      background: #c0723d;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 20px;
+      border-radius: 20px;
+      color: #fff8f0;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button.order-btn:hover {
+      background: #a65f32;
+    }
+
+    /* Scrollbar for cart */
+    .cart-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cart-list::-webkit-scrollbar-thumb {
+      background-color: #c0723d;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <header>☕ CozyCrave</header>
+
+    <div class="columns">
+
+      <section class="menu">
+        <h2>Our Rustic Menu</h2>
+
+        <div class="dish">
+          <span class="dish-name">Hearty Tomato Soup</span>
+          <span class="dish-price">₹180</span>
+          <button class="add-btn" onclick="addToCart('Hearty Tomato Soup', 180)">Add</button>
+        </div>
+
+        <div class="dish">
+          <span class="dish-name">Farmhouse Veggie Wrap</span>
+          <span class="dish-price">₹220</span>
+          <button class="add-btn" onclick="addToCart('Farmhouse Veggie Wrap', 220)">Add</button>
+        </div>
+
+        <div class="dish">
+          <span class="dish-name">Rustic Herb Bread</span>
+          <span class="dish-price">₹100</span>
+          <button class="add-btn" onclick="addToCart('Rustic Herb Bread', 100)">Add</button>
+        </div>
+
+        <div class="dish">
+          <span class="dish-name">Warm Cinnamon Latte</span>
+          <span class="dish-price">₹140</span>
+          <button class="add-btn" onclick="addToCart('Warm Cinnamon Latte', 140)">Add</button>
+        </div>
+      </section>
+
+      <section class="cart">
+        <h2>Your Basket</h2>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="total">Total: ₹<span id="totalAmount">0</span></div>
+
+        <button class="order-btn" onclick="placeOrder()">Place Order</button>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cartList');
+      cartList.innerHTML = '';
+
+      cart.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+
+        div.innerHTML = `
+          <span>${item.name}</span>
+          <span>₹${item.price} <button class="remove-btn" onclick="removeFromCart(${index})">&times;</button></span>
+        `;
+
+        cartList.appendChild(div);
+      });
+
+      document.getElementById('totalAmount').textContent = total;
+    }
+
+    function removeFromCart(index) {
+      total -= cart[index].price;
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert('Your basket is empty! Please add some delicious food.');
+        return;
+      }
+
+      alert('Thank you for your order! Your cozy meal is on the way ☕🍞');
+      cart.length = 0;
+      total = 0;
+      renderCart();
+    }
+  </script>
+
+</body>
+</html>
